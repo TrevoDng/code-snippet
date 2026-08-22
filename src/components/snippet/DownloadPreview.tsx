@@ -284,6 +284,25 @@ const DownloadPreview: React.FC<DownloadPreviewProps> = ({
               />
             </pre>
           </div>
+
+          {/* Footer */}
+          <div style={footerStyle}>
+            <hr style={footerDividerStyle} />
+            <div style={footerContentStyle}>
+              <span style={footerNameStyle}>Code Snippet Generator</span>
+              <span style={footerDividerTextStyle}>|</span>
+              <span style={footerCompanyStyle}>by Trevor</span>
+              <span style={footerDividerTextStyle}>|</span>
+              <a
+                href="https://github.com/treor/code-snippet"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={footerLinkStyle}
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -402,6 +421,57 @@ const codeStyle: React.CSSProperties = {
   whiteSpace: 'pre-wrap',
   wordWrap: 'break-word',
   overflowWrap: 'break-word',
+};
+
+// New styles for the footer
+const footerStyle: React.CSSProperties = {
+  padding: '16px 24px 12px 24px',
+  backgroundColor: '#1a1a1a',
+  borderTop: '1px solid #333',
+  marginTop: '0px',
+};
+
+const footerDividerStyle: React.CSSProperties = {
+  border: 'none',
+  borderTop: '1px solid #444',
+  margin: '0 0 12px 0',
+  opacity: 0.6,
+};
+
+const footerContentStyle: React.CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: '10px',
+  flexWrap: 'wrap',
+  fontSize: '13px',
+  color: '#888',
+};
+
+const footerNameStyle: React.CSSProperties = {
+  color: '#e0e0e0',
+  fontWeight: '600',
+};
+
+const footerCompanyStyle: React.CSSProperties = {
+  color: '#e0e0e0',
+  fontWeight: '500',
+};
+
+const footerDividerTextStyle: React.CSSProperties = {
+  color: '#555',
+  fontWeight: '300',
+};
+
+const footerLinkStyle: React.CSSProperties = {
+  color: '#64b5f6',
+  textDecoration: 'none',
+  fontWeight: '500',
+  transition: 'color 0.2s',
+  ':hover': {
+    color: '#90caf9',
+    textDecoration: 'underline',
+  },
 };
 
 export default DownloadPreview;
