@@ -132,10 +132,10 @@ const CodeSnippetGenerator: React.FC = () => {
           </div>
 
           <div style={buttonGroupStyle}>
-            <button onClick={copyToClipboard} style={{ ...buttonStyle, backgroundColor: '#4a5568' }}>
+            <button onClick={copyToClipboard} style={{ ...buttonStyle, backgroundColor: '#d800b4' }}>
               📋 Copy
             </button>
-            <button onClick={handleDownload} style={{ ...buttonStyle, backgroundColor: '#2d8a4e' }}>
+            <button onClick={handleDownload} style={{ ...buttonStyle, backgroundColor: '#772d8a' }}>
               📥 Download
             </button>
           </div>

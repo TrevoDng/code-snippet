@@ -1,12 +1,16 @@
 // src/components/snippet/SnippetPage.tsx
 import React from 'react';
 import CodeSnippetGenerator from './CodeSnippetGenerator';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFileCode } from '@fortawesome/free-solid-svg-icons';
 
 const SnippetPage: React.FC = () => {
   return (
     <div style={pageStyle}>
       <div style={headerStyle}>
-        <h1 style={titleStyle}>📝 Code Snippet Generator</h1>
+        <h1 style={titleStyle}>
+          <div><FontAwesomeIcon icon={faFileCode} style={{color: "rgb(255, 0, 140)", border: "2px solid rgb(255, 0, 140)", borderRadius: "50%", padding: "10px"}} /></div> Code Snippet Generator
+        </h1>
         <p style={subtitleStyle}>
           Create beautiful code snippets with syntax highlighting
         </p>
@@ -28,7 +32,7 @@ const headerStyle: React.CSSProperties = {
 
 const titleStyle: React.CSSProperties = {
   fontSize: '2.5rem',
-  color: '#e0e0e0',
+  color: '#ff0b85',
   marginBottom: '8px',
   fontWeight: '700',
 };
