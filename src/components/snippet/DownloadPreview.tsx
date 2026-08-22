@@ -468,10 +468,6 @@ const footerLinkStyle: React.CSSProperties = {
   textDecoration: 'none',
   fontWeight: '500',
   transition: 'color 0.2s',
-  ':hover': {
-    color: '#90caf9',
-    textDecoration: 'underline',
-  },
 };
 
 export default DownloadPreview;
