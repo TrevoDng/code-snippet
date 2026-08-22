@@ -13,7 +13,7 @@ export const useAutoScale = (options: UseAutoScaleOptions = {}) => {
     minScale = 30,
     maxScale = 200,
     defaultScale = 100,
-    padding = 120,
+    padding = 80,
   } = options;
 
   const [scale, setScale] = useState<number>(defaultScale);
@@ -47,7 +47,6 @@ export const useAutoScale = (options: UseAutoScaleOptions = {}) => {
     setIsAutoResized(false);
   }, []);
 
-  // Auto-resize on mount and window resize
   useEffect(() => {
     handleAutoResize();
     const handleResize = () => handleAutoResize();
