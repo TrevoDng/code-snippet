@@ -43,7 +43,7 @@ const TableScaleControls: React.FC<TableScaleControlsProps> = ({
           onClick={onAutoResize}
           style={{
             ...buttonStyle,
-            backgroundColor: isAutoResized ? '#2d8a4e' : '#3d3d3d',
+            backgroundColor: isAutoResized ? '#ff0890de' : '#3d3d3d',
             color: '#fff',
           }}
           title="Auto-fit to screen"
@@ -113,7 +113,7 @@ const scaleDisplayStyle: React.CSSProperties = {
 const rangeStyle: React.CSSProperties = {
   width: '100px',
   cursor: 'pointer',
-  accentColor: '#667eea',
+  accentColor: '#d466ea',
 };
 
 export default TableScaleControls;

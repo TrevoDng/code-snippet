@@ -3,6 +3,10 @@ import React, { useRef, useState, useCallback, useEffect } from 'react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import TableScaleControls from '../common/TableScaleControls';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPanorama } from '@fortawesome/free-solid-svg-icons/faPanorama';
+import { faFilePdf } from '@fortawesome/free-solid-svg-icons/faFilePdf';
+import { faFileDownload } from '@fortawesome/free-solid-svg-icons/faFileDownload';
 
 interface DownloadPreviewProps {
   code: string;
@@ -191,7 +195,7 @@ const DownloadPreview: React.FC<DownloadPreviewProps> = ({
       <div style={modalContentStyle} onClick={(e) => e.stopPropagation()}>
         {/* Controls */}
         <div style={controlsStyle}>
-          <h3 style={modalTitleStyle}>📄 Download Preview</h3>
+          <h3 style={modalTitleStyle}><FontAwesomeIcon icon={faFileDownload} style={{color: "rgba(255, 0, 140, 0.77)",}} /> Download Preview</h3>
           <div style={buttonGroupStyle}>
             <button onClick={onClose} style={closeButtonStyle}>
               ✕ Close
@@ -201,14 +205,36 @@ const DownloadPreview: React.FC<DownloadPreviewProps> = ({
               style={{ ...buttonStyle, backgroundColor: '#2d3748' }}
               disabled={isGenerating}
             >
-              {isGenerating ? '⏳ Generating...' : '🖼️ Image'}
+              {isGenerating ? (
+                '⏳ Generating...'
+              ) : (
+                <>
+                  <FontAwesomeIcon
+                    icon={faPanorama}
+                    style={{ color: 'rgb(177, 151, 252)' }}
+                  />
+                  {' '}
+                  Image
+                </>
+              )}
             </button>
             <button
               onClick={handleDownloadPdf}
               style={{ ...buttonStyle, backgroundColor: '#dc3545' }}
               disabled={isGenerating}
             >
-              {isGenerating ? '⏳ Generating...' : '📄 PDF'}
+              {isGenerating ? (
+                '⏳ Generating...'
+              ) : (
+                <>
+                  <FontAwesomeIcon
+                    icon={faFilePdf}
+                    style={{ color: 'rgb(255, 255, 255)' }}
+                  />
+                  {' '}
+                  PDF
+                </>
+              )}
             </button>
           </div>
 
@@ -306,7 +332,7 @@ const controlsStyle: React.CSSProperties = {
 const modalTitleStyle: React.CSSProperties = {
   margin: 0,
   fontSize: '18px',
-  color: '#fff',
+  color: 'rgb(255, 0, 140)',
 };
 
 const buttonGroupStyle: React.CSSProperties = {
@@ -327,7 +353,7 @@ const buttonStyle: React.CSSProperties = {
 
 const closeButtonStyle: React.CSSProperties = {
   ...buttonStyle,
-  backgroundColor: '#6c757d',
+  backgroundColor: '#5e1f37',
 };
 
 const previewContentStyle: React.CSSProperties = {
