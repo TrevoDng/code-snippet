@@ -290,7 +290,7 @@ const DownloadPreview: React.FC<DownloadPreviewProps> = ({
             <hr style={footerDividerStyle} />
             <div style={footerContentStyle}>
               <span style={footerNameStyle}>Code Snippet Generator</span>
-              <span style={footerDividerTextStyle}>|</span>
+              <span style={footerDividerTextStyle}>| https://github.com/treor/code-snippet </span>
               <span style={footerCompanyStyle}>by Trevor</span>
               <span style={footerDividerTextStyle}>|</span>
               <a
