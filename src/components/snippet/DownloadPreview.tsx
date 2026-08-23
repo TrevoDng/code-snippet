@@ -424,6 +424,7 @@ const codeStyle: React.CSSProperties = {
   overflowWrap: 'break-word',
 };
 
+
 // New styles for the footer
 const footerStyle: React.CSSProperties = {
   padding: '16px 24px 12px 24px',
