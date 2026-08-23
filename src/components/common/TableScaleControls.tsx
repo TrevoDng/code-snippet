@@ -1,5 +1,7 @@
 // src/components/common/TableScaleControls.tsx
 import React from 'react';
+//@ts-ignore
+import "./TableScaleControls.css";
 
 interface TableScaleControlsProps {
   scale: number;
@@ -51,6 +53,7 @@ const TableScaleControls: React.FC<TableScaleControlsProps> = ({
           Auto
         </button>
         <input
+	  className="size-range"
           type="range"
           min="30"
           max="200"

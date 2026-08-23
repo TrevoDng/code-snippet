@@ -337,6 +337,7 @@ const modalContentStyle: React.CSSProperties = {
 };
 
 const controlsStyle: React.CSSProperties = {
+  position: 'relative',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
