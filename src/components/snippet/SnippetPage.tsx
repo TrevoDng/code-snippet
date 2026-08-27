@@ -1,21 +1,25 @@
 // src/components/snippet/SnippetPage.tsx
 import React from 'react';
 import CodeSnippetGenerator from './CodeSnippetGenerator';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPuzzlePiece } from '@fortawesome/free-solid-svg-icons';
+import TopNav from '../nav/TopNav';
 
 const SnippetPage: React.FC = () => {
   return (
     <div style={pageStyle}>
-      <div style={headerStyle}>
-        <h1 style={titleStyle}>
-          <div><FontAwesomeIcon icon={faPuzzlePiece} style={{color: "rgb(255, 0, 140)", border: "2px solid #fff", borderRadius: "20%", padding: "10px"}} /></div><span style={{color: "#fff"}}>Code</span> Snippet <span style={{color: "#fff"}}>Generator</span>
-        </h1>
-        <p style={subtitleStyle}>
-          Create beautiful code snippets with syntax highlighting
-        </p>
+      <TopNav />
+      <div style={contentStyle}>
+        <div style={headerStyle}>
+          <h1 style={titleStyle}>
+            <span style={{ color: '#ffffff' }}>Code</span>{' '}
+            <span style={{ color: '#cc1866' }}>Snippet</span>{' '}
+            <span style={{ color: '#ffffff' }}>Generator</span>
+          </h1>
+          <p style={subtitleStyle}>
+            Create beautiful code snippets with syntax highlighting
+          </p>
+        </div>
+        <CodeSnippetGenerator />
       </div>
-      <CodeSnippetGenerator />
     </div>
   );
 };
@@ -25,21 +29,28 @@ const pageStyle: React.CSSProperties = {
   backgroundColor: '#1a1a1a',
 };
 
+const contentStyle: React.CSSProperties = {
+  padding: '10px 20px 20px',
+  maxWidth: '1400px',
+  margin: '0 auto',
+};
+
 const headerStyle: React.CSSProperties = {
   textAlign: 'center',
-  padding: '30px 20px 10px',
+  padding: '10px 20px 10px',
 };
 
 const titleStyle: React.CSSProperties = {
-  fontSize: '1.5rem',
-  color: '#ff0b85',
-  marginBottom: '8px',
+  fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
+  marginBottom: '4px',
   fontWeight: '700',
+  letterSpacing: '-0.5px',
 };
 
 const subtitleStyle: React.CSSProperties = {
   color: '#888',
-  fontSize: '1.1rem',
+  fontSize: 'clamp(0.95rem, 1.2vw, 1.1rem)',
+  marginTop: '4px',
 };
 
 export default SnippetPage;

@@ -118,6 +118,33 @@ code[class*="language-"] {
   background: #555;
 }
 
+/* ── Nav hover effects ── */
+.nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cta-button:hover {
+  background: #e01a74 !important;
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px rgba(204, 24, 102, 0.35);
+}
+
+.mobile-nav-link:hover {
+  background: rgba(204, 24, 102, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.mobile-cta-button:hover {
+  background: #e01a74 !important;
+  transform: scale(1.02);
+}
+
+/* ── Smooth scroll for anchor links ── */
+html {
+  scroll-behavior: smooth;
+}
+
 
 /*
 :root {

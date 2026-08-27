@@ -11,13 +11,21 @@ import 'prismjs/components/prism-python';
 import 'prismjs/components/prism-java';
 import 'prismjs/components/prism-c';
 import 'prismjs/components/prism-cpp';
-
-// PHP and its markup dependency
-import 'prismjs/components/prism-markup-templating'; // 👈 Add this line right here
+import 'prismjs/components/prism-markup-templating';
 import 'prismjs/components/prism-php';
-
 import 'prismjs/components/prism-ruby';
+import 'prismjs/components/prism-css';
+import 'prismjs/components/prism-markup';
+import 'prismjs/components/prism-sql';
+import 'prismjs/components/prism-csharp';
+import 'prismjs/components/prism-go';
+import 'prismjs/components/prism-rust';
+import 'prismjs/components/prism-swift';
 
+// Import Prism styles
+import 'prismjs/themes/prism-tomorrow.css';
+import 'prismjs/plugins/line-numbers/prism-line-numbers.css';
+import 'prismjs/plugins/line-numbers/prism-line-numbers';
 
 // Default code
 const DEFAULT_CODE = `// JavaScript Example
@@ -37,6 +45,8 @@ const CodeSnippetGenerator: React.FC = () => {
   const [highlightedCode, setHighlightedCode] = useState('');
   const [showDownloadPreview, setShowDownloadPreview] = useState(false);
   const codeRef = useRef<HTMLPreElement>(null);
+  const editorRef = useRef<HTMLTextAreaElement>(null);
+  const highlightRef = useRef<HTMLDivElement>(null);
 
   // Update file name when language changes
   useEffect(() => {
@@ -53,11 +63,32 @@ const CodeSnippetGenerator: React.FC = () => {
       const grammar = Prism.languages[language] || Prism.languages.javascript;
       const highlighted = Prism.highlight(code, grammar, language);
       setHighlightedCode(highlighted);
+      
+      // Update the highlight overlay
+      if (highlightRef.current) {
+        highlightRef.current.innerHTML = highlighted;
+      }
     } catch (error) {
       console.error('Error highlighting code:', error);
       setHighlightedCode(code);
     }
   }, [code, language]);
+
+  // Sync scroll between textarea and highlight overlay
+  useEffect(() => {
+    const textarea = editorRef.current;
+    const highlight = highlightRef.current;
+    
+    if (textarea && highlight) {
+      const handleScroll = () => {
+        highlight.scrollTop = textarea.scrollTop;
+        highlight.scrollLeft = textarea.scrollLeft;
+      };
+      
+      textarea.addEventListener('scroll', handleScroll);
+      return () => textarea.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
 
   const handleCodeChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setCode(e.target.value);
@@ -122,13 +153,24 @@ const CodeSnippetGenerator: React.FC = () => {
 
           <div style={formGroupStyle}>
             <label style={labelStyle}>Your Code</label>
-            <textarea
-              value={code}
-              onChange={handleCodeChange}
-              style={textareaStyle}
-              placeholder="Paste your code here..."
-              rows={12}
-            />
+            <div style={editorWrapperStyle}>
+              {/* Highlight overlay - shows colored code */}
+              <div
+                ref={highlightRef}
+                style={highlightOverlayStyle}
+                className={`language-${language}`}
+              />
+              {/* Textarea - user types here */}
+              <textarea
+                ref={editorRef}
+                value={code}
+                onChange={handleCodeChange}
+                style={editorTextareaStyle}
+                placeholder="Paste your code here..."
+                rows={12}
+                spellCheck={false}
+              />
+            </div>
           </div>
 
           <div style={buttonGroupStyle}>
@@ -176,7 +218,8 @@ const CodeSnippetGenerator: React.FC = () => {
   );
 };
 
-// Styles (keep all existing styles)
+// ─── Styles ──────────────────────────────────────────────
+
 const containerStyle: React.CSSProperties = {
   padding: '20px',
   minHeight: '100vh',
@@ -245,19 +288,52 @@ const inputStyle: React.CSSProperties = {
   transition: 'border-color 0.3s',
 };
 
-const textareaStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '12px 14px',
-  border: '1px solid #444',
+// ─── Editor styles ────────────────────────────────────────
+
+const editorWrapperStyle: React.CSSProperties = {
+  position: 'relative',
   borderRadius: '8px',
-  fontFamily: 'Consolas, Monaco, monospace',
+  overflow: 'hidden',
+  border: '1px solid #444',
+  backgroundColor: '#1a1a1a',
+  minHeight: '200px',
+};
+
+const highlightOverlayStyle: React.CSSProperties = {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  padding: '12px 14px',
+  fontFamily: '"Cascadia Code", "Fira Code", "Consolas", monospace',
   fontSize: '13px',
   lineHeight: '1.6',
-  resize: 'vertical',
-  minHeight: '200px',
+  color: '#d4d4d4',
+  whiteSpace: 'pre-wrap',
+  wordWrap: 'break-word',
+  overflow: 'auto',
+  pointerEvents: 'none',
   backgroundColor: '#1a1a1a',
-  color: '#eee',
-  transition: 'border-color 0.3s',
+  zIndex: 1,
+};
+
+const editorTextareaStyle: React.CSSProperties = {
+  position: 'relative',
+  width: '100%',
+  minHeight: '200px',
+  padding: '12px 14px',
+  fontFamily: '"Cascadia Code", "Fira Code", "Consolas", monospace',
+  fontSize: '13px',
+  lineHeight: '1.6',
+  color: 'transparent',
+  backgroundColor: 'transparent',
+  border: 'none',
+  outline: 'none',
+  resize: 'vertical',
+  zIndex: 2,
+  caretColor: '#d4d4d4',
+  overflow: 'auto',
 };
 
 const buttonGroupStyle: React.CSSProperties = {
