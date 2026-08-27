@@ -54,7 +54,7 @@ const TopNav: React.FC = () => {
           <div style={iconWrapperStyle}>
             <FontAwesomeIcon 
               icon={faPuzzlePiece} 
-              style={iconStyle} 
+              style={{ color: '#cc1866', fontSize: '20px' }}
             />
           </div>
           <div style={brandTextStyle}>
@@ -74,6 +74,7 @@ const TopNav: React.FC = () => {
                 style={navLinkStyle}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
+                className="nav-link"
               >
                 {link.icon && (
                   <FontAwesomeIcon 
@@ -90,7 +91,13 @@ const TopNav: React.FC = () => {
                 )}
               </a>
             ))}
-            <a href="https://trevodng.github.io/code-snippet/" style={ctaButtonStyle} target="_blank" rel="noopener noreferrer">
+            <a 
+              href="https://trevodng.github.io/code-snippet/" 
+              style={ctaButtonStyle} 
+              className="cta-button"
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
               <FontAwesomeIcon icon={faCode} style={{ marginRight: '6px' }} />
               Try Now
             </a>
@@ -113,6 +120,7 @@ const TopNav: React.FC = () => {
               key={link.label}
               href={link.href}
               style={mobileNavLinkStyle}
+              className="mobile-nav-link"
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
               onClick={() => setIsMenuOpen(false)}
@@ -135,6 +143,7 @@ const TopNav: React.FC = () => {
           <a 
             href="https://trevodng.github.io/code-snippet/" 
             style={mobileCtaButtonStyle}
+            className="mobile-cta-button"
             target="_blank" 
             rel="noopener noreferrer"
             onClick={() => setIsMenuOpen(false)}
@@ -186,11 +195,6 @@ const iconWrapperStyle: React.CSSProperties = {
   backgroundColor: 'rgba(204, 24, 102, 0.12)',
   borderRadius: '12px',
   border: '1px solid rgba(204, 24, 102, 0.20)',
-};
-
-const iconStyle: React.CSSProperties = {
-  color: '#cc1866',
-  fontSize: '20px',
 };
 
 const brandTextStyle: React.CSSProperties = {
@@ -297,33 +301,5 @@ const mobileCtaButtonStyle: React.CSSProperties = {
   border: 'none',
   cursor: 'pointer',
 };
-
-// ─── Hover effects (via global styles) ──────────────────
-
-// We'll add these to index.css
-const hoverStyles = `
-  .nav-link:hover {
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.05);
-  }
-  .cta-button:hover {
-    background: #e01a74 !important;
-    transform: scale(1.02);
-    box-shadow: 0 4px 20px rgba(204, 24, 102, 0.35);
-  }
-  .mobile-nav-link:hover {
-    background: rgba(204, 24, 102, 0.08) !important;
-    color: #ffffff !important;
-  }
-  .mobile-cta-button:hover {
-    background: #e01a74 !important;
-    transform: scale(1.02);
-  }
-`;
-
-// Inject hover styles
-const styleSheet = document.createElement('style');
-styleSheet.textContent = hoverStyles;
-document.head.appendChild(styleSheet);
 
 export default TopNav;
