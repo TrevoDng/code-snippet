@@ -58,8 +58,8 @@ const TopNav: React.FC = () => {
             />
           </div>
           <div style={brandTextStyle}>
-            <span style={brandTextLight}>Code</span>
-            <span style={brandTextAccent}>Snippet</span>
+            <span style={brandTextLight}>CODE</span>
+            <span style={brandTextAccent}>SNIPPET</span>
             <span style={brandTextLight}></span>
           </div>
         </div>
